@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة زفاف مؤمن & شام | 7.7.2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri, Aref Ruqaa & IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-ivory: #F7F4EF;
+      --paper-cream: #FCFBF8;
+      --envelope-base: #EFEAE1;
+      --envelope-flap: #E7E0D3;
+      --envelope-shadow: rgba(46, 59, 50, 0.16);
+      --sage-deep: #2E3B32;
+      --sage-muted: #5C6B61;
+      --gold-champagne: #C5A059;
+      --gold-light: #DFC48C;
+      --gold-dark: #9B7938;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-ivory);
+      color: var(--sage-deep);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Subtle Paper Grain Overlay */
+    .paper-texture {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.28'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient Soft Botanical Radial Glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(197, 160, 89, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(46, 59, 50, 0.09) 0%, transparent 50%),
+        linear-gradient(160deg, #FAF8F4 0%, #EFECE4 100%);
+      z-index: 0;
+    }
+
+    /* Typography Helpers */
+    .font-calligraphy {
+      font-family: 'Aref Ruqaa', serif;
+    }
+
+    .font-amiri {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Stage Container */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---------------- ENVELOPE WRAPPER ---------------- */
+    .envelope-scene {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 3 / 4.2;
+      max-height: 78dvh;
+      perspective: 1400px;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+
+    .envelope-scene.is-opened {
+      transform: translateY(38vh) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #F2EDE4 0%, #E6DFD2 100%);
+      border-radius: 18px;
+      box-shadow:
+        0 25px 55px -12px rgba(46, 59, 50, 0.22),
+        0 8px 20px -6px rgba(46, 59, 50, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      overflow: hidden;
+    }
+
+    /* Envelope Pocket Lines (Left, Right, Bottom folds) */
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(218, 209, 193, 0.45) 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, rgba(255, 255, 255, 0.3) 0%, rgba(214, 204, 187, 0.5) 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #E5DDD0 0%, #EFE9DF 100%);
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+      box-shadow: 0 -6px 18px rgba(46, 59, 50, 0.08);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Subtle Gold Seam Edge on Bottom Pocket */
+    .envelope-pocket-bottom::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 15%, rgba(197, 160, 89, 0.35) 50%, transparent 85%);
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%, 99% 100%, 50% 47.4%, 1% 100%);
+    }
+
+    /* Top Triangular Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(180deg, #EBE4D7 0%, #DFD6C5 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.4s;
+      z-index: 6;
+      filter: drop-shadow(0 8px 14px rgba(46, 59, 50, 0.16));
+      pointer-events: none;
+    }
+
+    .envelope-flap.open {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Inner Card Peek inside Envelope */
+    .envelope-inner-card {
+      position: absolute;
+      top: 8%;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      background: var(--paper-cream);
+      border-radius: 12px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      z-index: 2;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 2.2rem;
+    }
+
+    .envelope-inner-card.sliding {
+      transform: translateY(-48%);
+    }
+
+    /* ---------------- 3D EMBOSSED WAX SEAL ---------------- */
+    .wax-seal-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 96px;
+      height: 96px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .wax-seal-btn.broken {
+      transform: translate(-50%, -65%) scale(1.18);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ---------------- 3D EMBOSSED HEART WAX SEAL ---------------- */
+    .wax-seal-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 104px;
+      height: 104px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    .wax-seal-btn.broken {
+      transform: translate(-50%, -65%) scale(1.18);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .wax-heart-svg {
+      width: 96px;
+      height: 92px;
+      filter:
+        drop-shadow(0 12px 20px rgba(46, 59, 50, 0.34))
+        drop-shadow(0 4px 8px rgba(126, 96, 38, 0.32));
+      overflow: visible;
+    }
+
+    /* Subtle Pulse Ring around Heart Seal */
+    .seal-pulse {
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(197, 160, 89, 0.65);
+      animation: pulseRing 2.6s infinite cubic-bezier(0.24, 0, 0.38, 1);
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.85;
+      }
+      70% {
+        transform: scale(1.26);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.26);
+        opacity: 0;
+      }
+    }
+
+    /* Tap Prompt at bottom of Envelope */
+    .tap-hint {
+      position: absolute;
+      bottom: 11%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 8;
+      pointer-events: none;
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.82; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* ---------------- FULL REVEALED INVITATION CARD ---------------- */
+    .invitation-card-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(45px) scale(0.94);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.85s;
+      overflow-y: auto;
+    }
+
+    .invitation-card-wrapper.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .luxury-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(180deg, #FFFEFA 0%, #F9F6F0 100%);
+      border-radius: 24px;
+      padding: 2.1rem 1.6rem 1.85rem;
+      box-shadow:
+        0 30px 65px -15px rgba(46, 59, 50, 0.2),
+        0 10px 25px -8px rgba(197, 160, 89, 0.16);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      text-align: center;
+      overflow: hidden;
+      margin: auto;
+    }
+
+    /* Double Hairline Architectural Border inside Card */
+    .card-inner-frame {
+      position: absolute;
+      inset: 10px;
+      border-radius: 17px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      pointer-events: none;
+    }
+
+    /* Gold Dust Particles */
+    .gold-particle {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF3CE 0%, #C5A059 100%);
+      pointer-events: none;
+      z-index: 30;
+      animation: floatDust linear forwards;
+    }
+
+    @keyframes floatDust {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-130px) translateX(var(--drift, 20px)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Staggered Reveal for Card Text */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .invitation-card-wrapper.visible .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .invitation-card-wrapper.visible .delay-1 { transition-delay: 0.18s; }
+    .invitation-card-wrapper.visible .delay-2 { transition-delay: 0.32s; }
+    .invitation-card-wrapper.visible .delay-3 { transition-delay: 0.46s; }
+    .invitation-card-wrapper.visible .delay-4 { transition-delay: 0.6s; }
+    .invitation-card-wrapper.visible .delay-5 { transition-delay: 0.74s; }
+
+    /* RSVP Option Pills */
+    .rsvp-choice-btn.active {
+      background-color: #2E3B32;
+      color: #FAF8F4;
+      border-color: #2E3B32;
+      box-shadow: 0 6px 14px rgba(46, 59, 50, 0.18);
+    }
+
+    .rsvp-choice-btn.active .choice-dot {
+      background-color: #DFC48C;
+    }
+
+    .guest-count-btn.active {
+      background-color: #C5A059;
+      color: #FFFEFA;
+      border-color: #9B7938;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Background & Tactile Paper Grain -->
+  <div class="ambient-bg"></div>
+  <div class="paper-texture"></div>
+
+  <!-- STAGE 1: INTERACTIVE ENVELOPE -->
+  <main class="stage" id="envelopeStage">
+    <!-- Subtle Top Header -->
+    <div class="mb-5 text-center opacity-80">
+      <p class="text-xs tracking-[0.22em] uppercase text-[#5C6B61] font-medium">حفل زفاف</p>
+      <p class="font-amiri text-lg text-[#2E3B32] mt-0.5">مؤمن &amp; شام</p>
+      <p class="text-xs tracking-[0.26em] text-[#9B7938] mt-0.5 font-semibold" style="font-family: 'Cormorant Garamond', serif;" dir="ltr">SH &amp; M</p>
+    </div>
+
+    <!-- Envelope Container -->
+    <div class="envelope-scene" id="envelopeScene">
+      <div class="envelope-body">
+        <!-- Inner Card Preview -->
+        <div class="envelope-inner-card" id="innerCardPreview">
+          <span class="text-[11px] tracking-widest text-[#C5A059] uppercase">دعوة خاصة</span>
+          <p class="font-amiri text-xl text-[#2E3B32] mt-1 font-bold" id="previewGuestName">السيدة ريم المصري</p>
+        </div>
+
+        <!-- Envelope Folds -->
+        <div class="envelope-pocket-left"></div>
+        <div class="envelope-pocket-right"></div>
+        <div class="envelope-pocket-bottom"></div>
+
+        <!-- Top Flap -->
+        <div class="envelope-flap" id="envelopeFlap"></div>
+
+        <!-- Embossed 3D Heart Gold Wax Seal Button (No text/initials) -->
+        <button
+          type="button"
+          id="waxSealBtn"
+          class="wax-seal-btn"
+          aria-label="اضغط على الختم لفتح الدعوة"
+        >
+          <span class="seal-pulse"></span>
+          <svg class="wax-heart-svg" viewBox="0 0 120 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Main 3D Metallic Gold Wax Gradient -->
+              <radialGradient id="waxGoldGrad" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#EAD29B" />
+                <stop offset="45%" stop-color="#C5A059" />
+                <stop offset="85%" stop-color="#9A7735" />
+                <stop offset="100%" stop-color="#7A5C23" />
+              </radialGradient>
+
+              <!-- Recessed Inner Heart Bevel Gradient -->
+              <linearGradient id="waxInnerRecess" x1="25%" y1="15%" x2="75%" y2="85%">
+                <stop offset="0%" stop-color="#8C6A2B" stop-opacity="0.65" />
+                <stop offset="50%" stop-color="#C5A059" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#F6E6BF" stop-opacity="0.6" />
+              </linearGradient>
+
+              <!-- Top Specular Highlight -->
+              <linearGradient id="waxHighlight" x1="20%" y1="10%" x2="70%" y2="60%">
+                <stop offset="0%" stop-color="#FFF9E8" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#FFF9E8" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Organic Melted Wax Heart Outer Rim -->
+            <path
+              d="M60 105C56.8 105 53.5 103.4 49.4 100.2C32.2 86.8 9 67.4 8.2 41.8C7.6 23.2 21.8 9.2 38.6 9.5C48.4 9.7 55.6 14.8 60 21.4C64.4 14.8 71.6 9.7 81.4 9.5C98.2 9.2 112.4 23.2 111.8 41.8C111 67.4 87.8 86.8 70.6 100.2C66.5 103.4 63.2 105 60 105Z"
+              fill="url(#waxGoldGrad)"
+            />
+
+            <!-- Soft Gloss Highlight on Upper Curves -->
+            <path
+              d="M38.8 12.2C24.5 12 12.5 23.8 12.2 39.5C12.1 43.2 12.8 46.8 14 50.2C16.2 33.4 28.4 20.5 43.5 18.8C49.6 18.1 55.2 20.2 59.5 24.4C55.2 17.4 48.2 12.4 38.8 12.2Z"
+              fill="url(#waxHighlight)"
+            />
+
+            <!-- Embossed Inner Heart Groove -->
+            <path
+              d="M60 92.5C57.5 92.5 54.8 91.1 51.6 88.6C37.5 77.6 19.6 62.1 19 41.6C18.5 27.1 29.6 16.5 42.4 16.8C50.1 17 55.8 21.1 60 26.8C64.2 21.1 69.9 17 77.6 16.8C90.4 16.5 101.5 27.1 101 41.6C100.4 62.1 82.5 77.6 68.4 88.6C65.2 91.1 62.5 92.5 60 92.5Z"
+              fill="url(#waxInnerRecess)"
+              stroke="#F7E7C0"
+              stroke-opacity="0.45"
+              stroke-width="1.2"
+            />
+
+            <!-- Delicate Center Embossed Heart Relief -->
+            <path
+              d="M60 76.5C58.4 76.5 56.6 75.5 54.4 73.8C45.3 66.6 34.2 56.6 33.8 43.5C33.5 34.4 40.5 27.8 48.6 28C53.6 28.1 57.3 30.8 60 34.5C62.7 30.8 66.4 28.1 71.4 28C79.5 27.8 86.5 34.4 86.2 43.5C85.8 56.6 74.7 66.6 65.6 73.8C63.4 75.5 61.6 76.5 60 76.5Z"
+              fill="url(#waxGoldGrad)"
+              stroke="#FFF5DC"
+              stroke-opacity="0.5"
+              stroke-width="1"
+            />
+          </svg>
+        </button>
+
+        <!-- Prompt below Wax Seal -->
+        <div class="tap-hint" id="tapHint">
+          <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FAF8F4]/80 backdrop-blur-xs border border-[#C5A059]/30 text-xs font-medium text-[#2E3B32] shadow-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#C5A059]"></span>
+            اضغط على الختم لفتح الدعوة
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- STAGE 2: OPENED LUXURY INVITATION CARD -->
+  <section class="invitation-card-wrapper" id="invitationCardWrapper" aria-hidden="true">
+    <div class="luxury-card">
+      <div class="card-inner-frame"></div>
+
+      <!-- Top Botanical Line-Art Motif -->
+      <div class="flex justify-center mb-3 reveal-item delay-1">
+        <svg width="110" height="32" viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 32C60 20 50 12 36 10M60 32C60 20 70 12 84 10" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M47 16C42 15 39 18 41 21C44 22 47 19 47 16Z" fill="#C5A059" fill-opacity="0.25" stroke="#C5A059" stroke-width="1"/>
+          <path d="M73 16C78 15 81 18 79 21C76 22 73 19 73 16Z" fill="#C5A059" fill-opacity="0.25" stroke="#C5A059" stroke-width="1"/>
+          <circle cx="60" cy="8" r="2.2" fill="#C5A059"/>
+          <path d="M12 22H42M78 22H108" stroke="#C5A059" stroke-width="0.7" stroke-opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- Personalized Guest Greeting -->
+      <div class="mb-4 reveal-item delay-1">
+        <span class="inline-block text-xs tracking-wider text-[#9B7938] font-medium bg-[#C5A059]/10 px-3.5 py-1 rounded-full border border-[#C5A059]/25">
+          دعوة خاصة إلى
+        </span>
+        <h2
+          id="guestNameDisplay"
+          class="font-amiri text-2xl sm:text-[26px] font-bold text-[#2E3B32] mt-2 leading-snug"
+        >
+          السيدة ريم المصري
+        </h2>
+      </div>
+
+      <!-- Poetic Intro -->
+      <p class="font-amiri text-base sm:text-lg text-[#5C6B61] leading-relaxed px-2 mb-5 reveal-item delay-2">
+        بكل الحب والبهجة، نتشرف بدعوتكم لمشاركتنا فرحة العمر
+        <br />
+        في ليلة يكتمل جمالها بحضوركم
+      </p>
+
+      <!-- Bride & Groom Names in Ornate Calligraphy -->
+      <div class="my-5 py-4 px-3 rounded-2xl bg-gradient-to-b from-[#F5F1E8]/80 to-[#EFE9DD]/60 border border-[#C5A059]/25 reveal-item delay-3">
+        <div class="flex items-center justify-center gap-3 sm:gap-4">
+          <span class="font-calligraphy text-4xl sm:text-[42px] text-[#2E3B32] leading-normal">مؤمن</span>
+          <span class="font-amiri text-2xl sm:text-3xl text-[#C5A059] italic">&amp;</span>
+          <span class="font-calligraphy text-4xl sm:text-[42px] text-[#2E3B32] leading-normal">شام</span>
+        </div>
+      </div>
+
+      <!-- Event Details (Date & Venue) -->
+      <div class="space-y-3 my-5 text-right reveal-item delay-4">
+        <!-- Date Row -->
+        <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/80 border border-[#C5A059]/20 shadow-2xs">
+          <div class="w-10 h-10 rounded-full bg-[#2E3B32] text-[#DFC48C] flex items-center justify-center shrink-0">
+            <!-- Calendar Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] text-[#5C6B61] font-medium">التاريخ</p>
+            <p class="font-amiri text-lg font-bold text-[#2E3B32]">الأربعاء، 7 تموز / يوليو 2027</p>
+            <p class="text-xs text-[#9B7938] font-medium tracking-wider" dir="ltr">07 . 07 . 2027</p>
+          </div>
+        </div>
+
+        <!-- Venue Row -->
+        <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/80 border border-[#C5A059]/20 shadow-2xs">
+          <div class="w-10 h-10 rounded-full bg-[#2E3B32] text-[#DFC48C] flex items-center justify-center shrink-0">
+            <!-- Location Pin Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] text-[#5C6B61] font-medium">المكان</p>
+            <p class="font-amiri text-lg font-bold text-[#2E3B32]">دمشق</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Divider & Closing Wish -->
+      <p class="font-amiri text-sm text-[#5C6B61] mt-4 mb-4 reveal-item delay-5">
+        دامت الأفراح عامرة في دياركم
+      </p>
+
+      <!-- INTERACTIVE RSVP SECTION -->
+      <div class="my-4 p-4 rounded-2xl bg-[#F5F1E8]/85 border border-[#C5A059]/35 text-right reveal-item delay-5" id="rsvpSection">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#C5A059]"></span>
+            <h3 class="font-amiri text-lg font-bold text-[#2E3B32]">تأكيد الحضور (RSVP)</h3>
+          </div>
+          <span class="text-[11px] text-[#9B7938] font-medium">يسعدنا ردّكم الكريم</span>
+        </div>
+
+        <!-- RSVP Form View -->
+        <div id="rsvpFormBody">
+          <!-- Attendance Status Choices -->
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <button
+              type="button"
+              id="attendYesBtn"
+              class="rsvp-choice-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#C5A059]/45 bg-white/90 text-xs font-medium text-[#2E3B32] transition cursor-pointer"
+            >
+              <span class="choice-dot w-2 h-2 rounded-full bg-[#C5A059]"></span>
+              سأحضر بكل سرور
+            </button>
+            <button
+              type="button"
+              id="attendNoBtn"
+              class="rsvp-choice-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#C5A059]/45 bg-white/90 text-xs font-medium text-[#2E3B32] transition cursor-pointer"
+            >
+              <span class="choice-dot w-2 h-2 rounded-full bg-[#5C6B61]/40"></span>
+              أعتذر عن الحضور
+            </button>
+          </div>
+
+          <!-- Number of Guests Selector (Shown when attending) -->
+          <div id="guestCountWrapper" class="mb-3 transition-all">
+            <label class="block text-[11px] text-[#5C6B61] font-medium mb-1.5">عدد الأشخاص (شاملاً المدعو)</label>
+            <div class="grid grid-cols-4 gap-1.5" id="guestCountGroup">
+              <button type="button" data-count="1" class="guest-count-btn active py-1.5 rounded-lg border border-[#C5A059]/40 bg-white text-xs text-[#2E3B32] transition cursor-pointer">1</button>
+              <button type="button" data-count="2" class="guest-count-btn py-1.5 rounded-lg border border-[#C5A059]/40 bg-white text-xs text-[#2E3B32] transition cursor-pointer">2</button>
+              <button type="button" data-count="3" class="guest-count-btn py-1.5 rounded-lg border border-[#C5A059]/40 bg-white text-xs text-[#2E3B32] transition cursor-pointer">3</button>
+              <button type="button" data-count="+4" class="guest-count-btn py-1.5 rounded-lg border border-[#C5A059]/40 bg-white text-xs text-[#2E3B32] transition cursor-pointer">+4</button>
+            </div>
+          </div>
+
+          <!-- Optional Greeting Message -->
+          <div class="mb-3">
+            <label for="rsvpWishInput" class="block text-[11px] text-[#5C6B61] font-medium mb-1">كلمة تهنئة للعروسين (اختياري)</label>
+            <textarea
+              id="rsvpWishInput"
+              rows="2"
+              placeholder="اكتب تهنئتك لمؤمن وشام هنا..."
+              class="w-full px-3 py-2 rounded-xl bg-white/95 border border-[#C5A059]/40 text-xs text-[#2E3B32] focus:outline-none focus:border-[#2E3B32] resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Confirm & WhatsApp Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button
+              type="button"
+              id="submitRsvpBtn"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-[#2E3B32] text-[#FAF8F4] text-xs font-medium hover:bg-[#232E27] active:scale-98 transition cursor-pointer shadow-xs"
+            >
+              تأكيد الرد
+            </button>
+            <button
+              type="button"
+              id="whatsappRsvpBtn"
+              class="py-2.5 px-3.5 rounded-xl bg-[#C5A059]/20 text-[#2E3B32] border border-[#C5A059]/50 text-xs font-medium hover:bg-[#C5A059]/30 active:scale-98 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5 text-[#2E3B32]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.03 2a9.93 9.93 0 0 0-8.46 15.13L2 22l5.02-1.52A9.93 9.93 0 1 0 12.03 2Zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.9 2.16.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+              </svg>
+              إرسال عبر واتساب
+            </button>
+          </div>
+        </div>
+
+        <!-- RSVP Confirmation Thank-You State -->
+        <div id="rsvpSuccessBox" class="hidden text-center py-3 px-2">
+          <div class="w-10 h-10 rounded-full bg-[#2E3B32] text-[#DFC48C] flex items-center justify-center mx-auto mb-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p id="rsvpThankYouTitle" class="font-amiri text-lg font-bold text-[#2E3B32]"></p>
+          <p id="rsvpThankYouSummary" class="text-xs text-[#5C6B61] mt-1 leading-relaxed"></p>
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+            <button
+              type="button"
+              id="whatsappConfirmedBtn"
+              class="py-2 px-3.5 rounded-full bg-[#2E3B32] text-[#FAF8F4] text-xs font-medium hover:bg-[#232E27] transition cursor-pointer inline-flex items-center gap-1.5"
+            >
+              إرسال الرد عبر واتساب
+            </button>
+            <button
+              type="button"
+              id="editRsvpBtn"
+              class="py-2 px-3.5 rounded-full bg-white text-[#2E3B32] border border-[#C5A059]/45 text-xs font-medium hover:bg-[#EFEAE1] transition cursor-pointer"
+            >
+              تعديل الرد
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 border-t border-[#C5A059]/20 reveal-item delay-5">
+        <button
+          type="button"
+          id="closeEnvelopeBtn"
+          class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-medium bg-[#2E3B32] text-[#FAF8F4] hover:bg-[#232E27] active:scale-95 transition cursor-pointer shadow-xs"
+        >
+          <svg class="w-3.5 h-3.5 text-[#DFC48C]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M3 8l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          إغلاق المغلف
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // إعدادات البطاقة (عدّل اسم المدعو ورقم الواتساب من هنا فقط)
+    // =========================================================================
+    const GUEST_NAME = "السيدة ريم المصري"; // <-- اكتب هنا اسم المدعو أو العائلة
+    const WHATSAPP_NUMBER = ""; // <-- اختياري: اكتب رقم الواتساب بصيغة دولية بدون + (مثال: 9639XXXXXXXX)
+    // =========================================================================
+
+    (function () {
+      // Elements
+      const waxSealBtn = document.getElementById('waxSealBtn');
+      const envelopeFlap = document.getElementById('envelopeFlap');
+      const innerCardPreview = document.getElementById('innerCardPreview');
+      const envelopeScene = document.getElementById('envelopeScene');
+      const invitationCardWrapper = document.getElementById('invitationCardWrapper');
+      const closeEnvelopeBtn = document.getElementById('closeEnvelopeBtn');
+
+      const guestNameDisplay = document.getElementById('guestNameDisplay');
+      const previewGuestName = document.getElementById('previewGuestName');
+
+      // RSVP Elements
+      const attendYesBtn = document.getElementById('attendYesBtn');
+      const attendNoBtn = document.getElementById('attendNoBtn');
+      const guestCountWrapper = document.getElementById('guestCountWrapper');
+      const guestCountButtons = document.querySelectorAll('.guest-count-btn');
+      const rsvpWishInput = document.getElementById('rsvpWishInput');
+      const submitRsvpBtn = document.getElementById('submitRsvpBtn');
+      const whatsappRsvpBtn = document.getElementById('whatsappRsvpBtn');
+      const rsvpFormBody = document.getElementById('rsvpFormBody');
+      const rsvpSuccessBox = document.getElementById('rsvpSuccessBox');
+      const rsvpThankYouTitle = document.getElementById('rsvpThankYouTitle');
+      const rsvpThankYouSummary = document.getElementById('rsvpThankYouSummary');
+      const whatsappConfirmedBtn = document.getElementById('whatsappConfirmedBtn');
+      const editRsvpBtn = document.getElementById('editRsvpBtn');
+
+      let isAnimating = false;
+      let rsvpState = {
+        attending: true,
+        count: '1',
+        wish: ''
+      };
+
+      // 1. Initialize guest name from GUEST_NAME (or optional ?to= URL parameter)
+      function initGuestName() {
+        let finalName = GUEST_NAME && GUEST_NAME.trim() ? GUEST_NAME.trim() : 'ضيفنا الكريم';
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const toParam = params.get('to');
+          if (toParam && toParam.trim()) {
+            finalName = toParam.trim();
+          }
+        } catch (e) {
+          // Use GUEST_NAME fallback
+        }
+        guestNameDisplay.textContent = finalName;
+        previewGuestName.textContent = finalName;
+      }
+
+      // 2. Spawn subtle floating gold dust particles
+      function spawnGoldDust() {
+        const count = 24;
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement('span');
+          particle.className = 'gold-particle';
+          const startX = Math.random() * window.innerWidth;
+          const startY = window.innerHeight * (0.45 + Math.random() * 0.45);
+          const duration = 2.2 + Math.random() * 2.2;
+          const delay = Math.random() * 0.6;
+          const drift = (Math.random() - 0.5) * 80;
+
+          particle.style.left = `${startX}px`;
+          particle.style.top = `${startY}px`;
+          particle.style.animationDuration = `${duration}s`;
+          particle.style.animationDelay = `${delay}s`;
+          particle.style.setProperty('--drift', `${drift}px`);
+
+          document.body.appendChild(particle);
+          setTimeout(() => particle.remove(), (duration + delay) * 1000 + 100);
+        }
+      }
+
+      // 3. Open Envelope Multi-Stage Animation
+      function openEnvelope() {
+        if (isAnimating) return;
+        isAnimating = true;
+
+        // Step A: Lift and fade wax seal
+        waxSealBtn.classList.add('broken');
+
+        // Step B: Fold open top flap
+        setTimeout(() => {
+          envelopeFlap.classList.add('open');
+        }, 220);
+
+        // Step C: Slide inner card up slightly
+        setTimeout(() => {
+          innerCardPreview.classList.add('sliding');
+          spawnGoldDust();
+        }, 520);
+
+        // Step D: Transition envelope out and reveal full luxury card
+        setTimeout(() => {
+          envelopeScene.classList.add('is-opened');
+          invitationCardWrapper.classList.add('visible');
+          invitationCardWrapper.setAttribute('aria-hidden', 'false');
+          isAnimating = false;
+        }, 980);
+      }
+
+      // 4. Close Envelope to Replay
+      function closeEnvelope() {
+        if (isAnimating) return;
+        isAnimating = true;
+
+        invitationCardWrapper.classList.remove('visible');
+        invitationCardWrapper.setAttribute('aria-hidden', 'true');
+
+        setTimeout(() => {
+          envelopeScene.classList.remove('is-opened');
+          innerCardPreview.classList.remove('sliding');
+        }, 350);
+
+        setTimeout(() => {
+          envelopeFlap.classList.remove('open');
+        }, 700);
+
+        setTimeout(() => {
+          waxSealBtn.classList.remove('broken');
+          isAnimating = false;
+        }, 1150);
+      }
+
+      // Event Listeners
+      waxSealBtn.addEventListener('click', openEnvelope);
+      closeEnvelopeBtn.addEventListener('click', closeEnvelope);
+
+      // 5. RSVP Interactions & WhatsApp Message Builder
+      attendYesBtn.addEventListener('click', () => {
+        rsvpState.attending = true;
+        attendYesBtn.classList.add('active');
+        attendNoBtn.classList.remove('active');
+        guestCountWrapper.classList.remove('hidden');
+      });
+
+      attendNoBtn.addEventListener('click', () => {
+        rsvpState.attending = false;
+        attendNoBtn.classList.add('active');
+        attendYesBtn.classList.remove('active');
+        guestCountWrapper.classList.add('hidden');
+      });
+
+      guestCountButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          guestCountButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          rsvpState.count = btn.getAttribute('data-count') || '1';
+        });
+      });
+
+      function buildWhatsAppMessage() {
+        const guestName = guestNameDisplay.textContent.trim() || GUEST_NAME;
+        const wishText = rsvpWishInput.value.trim();
+        const statusLine = rsvpState.attending
+          ? `✅ تأكيد الحضور: سأحضر بكل سرور\n👥 عدد الأشخاص: ${rsvpState.count}`
+          : `🤍 الاعتذار عن الحضور: أعتذر عن الحضور مع أطيب الأمنيات`;
+
+        let message = `دعوة زفاف مؤمن & شام (7-7-2027 - دمشق)\n`;
+        message += `الاسم: ${guestName}\n`;
+        message += `${statusLine}`;
+        if (wishText) {
+          message += `\n💌 التهنئة: ${wishText}`;
+        }
+        return message;
+      }
+
+      function sendRsvpViaWhatsApp() {
+        const text = encodeURIComponent(buildWhatsAppMessage());
+        const cleanPhone = WHATSAPP_NUMBER.replace(/[^\d]/g, '');
+        const waUrl = cleanPhone
+          ? `https://wa.me/${cleanPhone}?text=${text}`
+          : `https://wa.me/?text=${text}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      submitRsvpBtn.addEventListener('click', () => {
+        const guestName = guestNameDisplay.textContent.trim() || GUEST_NAME;
+        rsvpState.wish = rsvpWishInput.value.trim();
+
+        if (rsvpState.attending) {
+          rsvpThankYouTitle.textContent = `شكراً لتأكيد حضورك، ${guestName}`;
+          rsvpThankYouSummary.textContent = `تم تسجيل حضوركم بكل سرور (${rsvpState.count} ${rsvpState.count === '1' ? 'شخص' : 'أشخاص'}) لحفل زفاف مؤمن وشام في دمشق بتاريخ 7-7-2027.`;
+        } else {
+          rsvpThankYouTitle.textContent = `شكراً للطف ردّك، ${guestName}`;
+          rsvpThankYouSummary.textContent = `نقدّر اعتذاركم الكريم، ونتمنى أن تجمعنا بكم مناسبات سعيدة قادمة.`;
+        }
+
+        rsvpFormBody.classList.add('hidden');
+        rsvpSuccessBox.classList.remove('hidden');
+      });
+
+      editRsvpBtn.addEventListener('click', () => {
+        rsvpSuccessBox.classList.add('hidden');
+        rsvpFormBody.classList.remove('hidden');
+      });
+
+      whatsappRsvpBtn.addEventListener('click', sendRsvpViaWhatsApp);
+      whatsappConfirmedBtn.addEventListener('click', sendRsvpViaWhatsApp);
+
+      // Initialize on load
+      initGuestName();
+    })();
+  </script>
+</body>
+</html>
